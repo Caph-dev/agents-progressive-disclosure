@@ -241,3 +241,5 @@ git clone https://github.com/Caph-dev/agents-progressive-disclosure ~/.codex/ski
 - `SKILL.md`：skill 行为、工作流和约束
 - `agents/openai.yaml`：UI 元数据
 - `README.md`：面向人的介绍和安装说明
+
+本项目积极参与并认可 [linux.do社区](linux.do)
