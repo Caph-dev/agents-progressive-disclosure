@@ -1,5 +1,7 @@
 # agents-progressive-disclosure
 
+[![skills.sh](https://skills.sh/b/Caph-dev/agents-progressive-disclosure)](https://skills.sh/Caph-dev/agents-progressive-disclosure)
+
 [中文说明](#中文说明)
 
 `agents-progressive-disclosure` is an agent skill for refactoring bloated `AGENTS.md`, `CLAUDE.md`, or similar agent instruction files into a compact routing entrypoint plus focused `docs/` reference files.
