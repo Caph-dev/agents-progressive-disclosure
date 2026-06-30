@@ -19,14 +19,17 @@
 - 技术文档可以写得非常详细，因为只有在需要时才加载。也可以把技术文档进一步提炼成 skill，达到类似效果。
 - 更容易维护。
 
-## 适用场景与提醒
+> [!IMPORTANT]
+> 在用完这个 skill 之后，务必亲自检查一遍。你可以问 agent：当前策略会不会区分得太细？有些常用流程是不是没必要放到
+> `docs/` 下？
 
-这个 skill 对项目级 `AGENTS.md` 用处更大：可以把项目相关细节、规范、技术文档等都写到
-`docs/` 下，再通过项目级 `AGENTS.md` 引用。
+<!-- -->
 
-将全局 `AGENTS.md` 拆分的必要性并不高，主要是方便维护。省上下文的收益几乎为 0，反正都会命中缓存。
-
-用完这个 skill 之后，务必亲自检查一遍。你可以问 agent：当前策略会不会区分得太细？有些常用流程是不是没必要放到 `docs/` 下？
+> [!CAUTION]
+> 其实将**全局** `AGENTS.md` 拆分的必要性并不高，主要是方便维护。**省上下文的收益几乎为 0**，反正都会命中缓存。
+>
+> 但是对于**项目级**的 `AGENTS.md` 用处就不小了，可以把项目相关的细节、规范、技术文档等都写到
+> `docs/` 下，通过项目级的 `AGENTS.md` 来引用。
 
 ## 使用方法
 
@@ -47,29 +50,6 @@ npx skills add Caph-dev/agents-progressive-disclosure
 ```text
 https://github.com/Caph-dev/agents-progressive-disclosure
 ```
-
-更多安装选项：
-
-```bash
-# 全局安装，所有项目可用
-npx skills add Caph-dev/agents-progressive-disclosure -g
-
-# 只安装到 Cursor
-npx skills add Caph-dev/agents-progressive-disclosure -a cursor -y
-
-# 只列出仓库中的 skills，不安装
-npx skills add Caph-dev/agents-progressive-disclosure --list
-```
-
-### 手动安装
-
-对于 Codex，可以克隆到 skills 目录：
-
-```zsh
-git clone https://github.com/Caph-dev/agents-progressive-disclosure ~/.codex/skills/agents-progressive-disclosure
-```
-
-安装后重启 agent，以便加载新 skill。
 
 ## 仓库结构
 
@@ -98,15 +78,20 @@ file tell future agents which document to read for each kind of task.
 - Let technical documentation be detailed, because it is loaded only when needed.
 - Make agent instructions easier to maintain over time.
 
-## When It Helps
+> [!IMPORTANT]
+> After using the skill, inspect the result yourself. A useful follow-up question
+> is whether the strategy split the rules too finely, or whether some common
+> workflows should stay in the entrypoint instead of moving under `docs/`.
 
-This skill is most useful for project-level agent instructions. A project-level
-`AGENTS.md` can point to `docs/` files for project details, coding conventions,
-technical notes, and task-specific workflows.
+<!-- -->
 
-Splitting a global `AGENTS.md` is less necessary. It can make maintenance nicer,
-but context savings are usually close to zero because global instructions tend
-to hit the cache anyway.
+> [!CAUTION]
+> Splitting a global `AGENTS.md` is not especially necessary. It is mostly useful
+> for maintenance, and the context savings are close to zero because global
+> instructions usually hit the cache anyway.
+> For project-level `AGENTS.md` files, the value is much higher: project details,
+> conventions, and technical docs can live under `docs/` and be referenced by the
+> project-level `AGENTS.md`.
 
 ## What It Does
 
@@ -118,10 +103,6 @@ The skill guides an agent through:
 4. Rewriting the root instruction file as a compact router.
 5. Moving long-form guidance into focused `docs/` or platform-specific rule files.
 6. Validating that the original rule intent was preserved.
-
-After using the skill, inspect the result yourself. A useful follow-up question
-is whether the strategy split the rules too finely, or whether some common
-workflows should stay in the entrypoint instead of moving under `docs/`.
 
 ## Usage
 
