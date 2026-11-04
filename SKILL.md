@@ -5,14 +5,14 @@ description: Refactor bloated AGENTS.md/CLAUDE.md-style instruction files into a
 
 # Agents Progressive Disclosure
 
-Use this skill to convert a long agent instruction file into a high-signal entrypoint that routes to focused documentation files. The goal is to preserve rules while reducing always-loaded context.
+Use this skill to assess a long agent instruction file and choose the smallest useful change: leave it unchanged, reorganize it in place, or split it into a high-signal entrypoint and focused docs. Preserve rules while avoiding unnecessary always-loaded context.
 
 ## Core Model
 
 Treat the root instruction file as a router, not a rule warehouse.
 
-- The entry file keeps only high-frequency, long-lived, must-always-apply rules.
-- Detailed task-specific rules move into `docs/` files.
+- The entry file keeps always-on rules and short, frequently used facts or commands that prevent common mistakes.
+- Lengthy task-specific guidance can move into `docs/` files when it has an independent trigger and is needed only for some tasks.
 - The entry file includes a clear “read this doc when...” index.
 - The agent should load only the docs relevant to the current task.
 
@@ -33,37 +33,47 @@ Treat the root instruction file as a router, not a rule warehouse.
    - Resolve contradictions from explicit user instructions, nearest instruction-file priority, or clear local evidence when possible.
    - Ask the user only when a contradiction affects the refactor and cannot be resolved from available evidence.
 
-4. Classify rules into buckets.
-   - Keep in entrypoint: language defaults, safety boundaries, tool priority, conflict priority, and critical must-always-follow rules.
-   - Move to docs: command catalogs, search strategies, framework-specific instructions, package-manager rules, environment setup, Git workflow, deployment, testing, document style, domain terminology, long examples.
+4. Choose the smallest useful change.
+   - Unless the user explicitly requires a split, assess whether splitting solves a concrete problem. If the file is already compact, its rules are usually needed together, or the benefit of splitting is unclear, keep it unchanged or reorganize it in place.
+   - If no change is justified, explain why and stop without creating backups or new docs. For local reorganization, skip the docs-map step and limit edits and validation to what changed.
 
-5. Design the docs map.
+5. Classify rules by their actual content and use.
+   - Keep always-on and safety-critical rules in the entrypoint. Short, frequently used facts and commands that prevent common mistakes can stay there too, such as the package manager and the normal test command.
+   - Move lengthy explanations, procedures, or examples into docs when they have an independent trigger and are needed only for some tasks.
+   - Consider frequency of use and the consequences of missing a rule. Do not move content solely because its topic is testing, Git, environment setup, or another category.
+
+6. Design the docs map.
    - Prefer the project's existing agent-doc convention; otherwise default to `docs/` for cross-agent portability.
    - Existing conventions may include `.claude/`, `.claude/rules/`, `.cursor/rules/`, or another agent-doc directory.
    - Use existing document names when they already fit; otherwise derive focused names from the source rule clusters.
    - Preserve platform-specific file formats, required frontmatter, imports, path globs, and file extensions.
    - Create `docs/README.md` only when it helps navigate multiple docs.
+   - Each route must name an observable action or object, when to read, and the target path. The agent must be able to recognize the trigger without first reading the target doc, and read it before the action governed by its rules.
+   - Derive triggers from the source rules; do not add new project requirements.
 
-6. Edit conservatively.
+7. Edit conservatively.
    - Create a same-directory backup with a non-overwriting name before replacing the target file.
-   - Rewrite the entrypoint as a compact router with:
+   - For a split, rewrite the entrypoint as a compact router with:
      - scope statement;
      - core principles;
      - on-demand docs index;
      - always-on safety/tool rules;
      - precedence rules.
-   - Move detailed rules into docs without changing their intent.
-   - Avoid duplicating the same long rule in multiple places.
+   - Preserve rule intent in both local reorganization and splitting.
+   - Keep long-form guidance in one authoritative location. The entrypoint may retain a necessary short constraint or risk reminder and link to the detailed guidance; keep both consistent.
 
-7. Validate preservation.
+8. Validate preservation.
    - Create a short preservation checklist that maps each original rule category to its new location, one verification keyword or heading, and a pass/fail result.
    - Treat the checklist as temporary validation work; do not write it into the repo unless the user asks or the project already has a migration-note convention.
+   - For each moved or rewritten rule, compare its force (must, must not, or should), applicability, required timing, and exceptions against the original. Limit this check to rules that changed.
    - Compare line counts before and after.
-   - Search for checklist keywords from the original file across the new entrypoint and routed docs or rules files.
+   - Search for checklist keywords from the original file across the new entrypoint and routed docs or rules files. Keyword matches only help detect omissions; they do not prove semantic preservation.
    - Verify the entrypoint tells future agents when to read each doc.
    - Check that no doc contradicts the entrypoint.
 
 ## Suggested Entrypoint Shape
+
+Use this shape when splitting is useful. The trigger examples below illustrate wording only; adapt them to the source rules and actual document paths.
 
 ```md
 # Agent Instructions
@@ -79,10 +89,10 @@ Treat the root instruction file as a router, not a rule warehouse.
 
 ## Read-On-Demand Index
 
-| Task type | Read first | Trigger |
+| Task or object | Read first | Trigger and timing |
 | --- | --- | --- |
-| [rule cluster] | `[focused-doc]` | [when to read it] |
-| [rule cluster] | `[focused-doc]` | [when to read it] |
+| Behavior changes | `[validation-doc]` | Before changing behavior or running verification |
+| Public interfaces, shared types, or persisted fields | `[compatibility-doc]` | Before modifying any of these objects |
 
 ## Always-On Rules
 
