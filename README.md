@@ -56,6 +56,9 @@ https://github.com/Caph-dev/agents-progressive-disclosure
 - `SKILL.md`：skill 行为、工作流和约束
 - `agents/openai.yaml`：UI 元数据
 - `README.md`：面向人的介绍和安装说明
+- `LICENSE`：`MITNC-1.0`
+
+本项目采用 [`MITNC-1.0`](LICENSE)。
 
 本项目积极参与并认可 [LINUX DO 社区](https://linux.do)。
 
@@ -161,3 +164,6 @@ Restart the agent after installation so it picks up the new skill.
 - `SKILL.md`: skill behavior, workflow, and guardrails
 - `agents/openai.yaml`: UI metadata
 - `README.md`: human-facing overview and installation guide
+- `LICENSE`: `MITNC-1.0`
+
+This project is licensed under [`MITNC-1.0`](LICENSE).
